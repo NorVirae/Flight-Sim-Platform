@@ -9,13 +9,16 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "outputs_quiver_pilot"
 EMPTY_KG = 20.48
 MTOW_KG = 25
-NEW_WH = 2067
+# Arrow's 7 December charger cross-check recommends ESC / 0.92 for Longshot.
+# Log 115 ended at the land stage with 1,881 Wh on the ESC counter.
+ESC_FRACTION = 0.92
+NEW_WH = 1881 / ESC_FRACTION
 RESERVE = 0.20
 RANCH_RHO = 1.18
 MEASURED_SPEED = 9.46
 # Log number, fitted mass and pack-side W from report section 1.
 FLIGHTS = [(103, 20.94, 2884), (105, 24.96, 3907), (107, 17.21, 2166),
-           (111, 20.48, 2810), (115, 24.98, 3882)]
+           (111, 20.48, 2557 / ESC_FRACTION), (115, 24.98, 3533 / ESC_FRACTION)]
 
 
 def shaft(mass, speed, rho, inflow):
