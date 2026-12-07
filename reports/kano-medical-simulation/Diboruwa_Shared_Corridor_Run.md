@@ -21,6 +21,8 @@ The base case needed eight total packs for one aircraft and ten for two, includi
 
 ## Reproduce
 
+[Review the simulation scripts in pull request #1](https://github.com/NorVirae/Flight-Sim-Platform/pull/1). To run the proposed version before merge, check out the `codex/kano-medical-pilot` branch of the fork and install dependencies with `python -m pip install -r requirements.txt`.
+
 From the Flight-Sim-Platform directory run `python scenarios/quiver_nigeria_network.py`. Pilot inputs are at the top of that file. The shared-route scheduler is in `scenarios/quiver_shared_medical_corridor.py`. Inspect `outputs_shared_corridor/mixed_dispatch.csv` for per-call results and `mixed_stations.csv` in the same directory for station sizing. Select season `design`, swap `staffed_assumption` and packaging `0.5` to reproduce the table.
 
 This independent planning model has no measured Kano corridor, urgent-arrival distribution or end-to-end flight validation. The extracted 2025 ERA5 series is separate from these fixed-weather runs.
